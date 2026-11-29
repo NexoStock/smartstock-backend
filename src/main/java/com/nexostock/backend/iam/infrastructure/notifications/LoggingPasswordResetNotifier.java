@@ -4,17 +4,24 @@ import com.nexostock.backend.iam.application.internal.outboundservices.notificat
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.stereotype.Service;
 
-/** Placeholder sender: replace with the SMTP sender when external-services is merged. */
 @Service
+@ConditionalOnProperty(
+        name = "app.password-reset.delivery",
+        havingValue = "log",
+        matchIfMissing = true
+)
 public class LoggingPasswordResetNotifier implements PasswordResetNotifier {
 
-    private static final Logger log = LoggerFactory.getLogger(LoggingPasswordResetNotifier.class);
+    private static final Logger log =
+            LoggerFactory.getLogger(LoggingPasswordResetNotifier.class);
 
     private final boolean logToken;
 
-    public LoggingPasswordResetNotifier(@Value("${app.password-reset.log-token:false}") boolean logToken) {
+    public LoggingPasswordResetNotifier(
+            @Value("${app.password-reset.log-token:false}") boolean logToken) {
         this.logToken = logToken;
     }
 
