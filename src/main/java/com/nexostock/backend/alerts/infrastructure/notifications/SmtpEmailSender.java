@@ -12,6 +12,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
         name = "app.notifications.enabled",
         havingValue = "true"
 )
+@ConditionalOnProperty(name = "app.notifications.delivery", havingValue = "smtp", matchIfMissing = true)
 public class SmtpEmailSender implements NotificationSender {
 
     private final JavaMailSender mail;
