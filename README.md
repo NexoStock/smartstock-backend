@@ -87,7 +87,6 @@ base de datos MySQL.
 
 | Recurso | Enlace |
 | --- | --- |
-| Backend API REST | [API en producción](https://smartstock-backend-production-df40118a.up.railway.app) |
 | Swagger UI | [Documentación y pruebas de la API](https://smartstock-backend-production-df40118a.up.railway.app/swagger-ui/index.html) |
 | OpenAPI | [Especificación JSON](https://smartstock-backend-production-df40118a.up.railway.app/v3/api-docs) |
 
