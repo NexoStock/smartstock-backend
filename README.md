@@ -78,3 +78,31 @@ El perfil `prod` valida el esquema de la base de datos y no lo crea.
 ## Notificaciones
 
 Están desactivadas por defecto. La configuración y las limitaciones se explican en [docs/notifications-delivery.md](docs/notifications-delivery.md).
+
+## Despliegue en producción
+
+El backend de SmartStock se encuentra desplegado en
+Railway mediante Docker, utilizando Spring Boot y una
+base de datos MySQL.
+
+| Recurso | Enlace |
+| --- | --- |
+| Backend API REST | [API en producción](https://smartstock-backend-production-df40118a.up.railway.app) |
+| Swagger UI | [Documentación y pruebas de la API](https://smartstock-backend-production-df40118a.up.railway.app/swagger-ui/index.html) |
+| OpenAPI | [Especificación JSON](https://smartstock-backend-production-df40118a.up.railway.app/v3/api-docs) |
+
+### Acceso a los Web Services
+
+Swagger UI permite visualizar y ejecutar los endpoints
+de la API REST sin necesidad de instalar el backend
+localmente.
+
+Los endpoints protegidos requieren autenticación
+mediante JWT. Para obtener un token, se debe iniciar
+sesión mediante POST /api/auth/login.
+
+El acceso directo a la ruta raíz del backend puede
+devolver 401 Unauthorized.
+
+El panel administrativo de Railway y la base de datos
+MySQL son privados por motivos de seguridad.
